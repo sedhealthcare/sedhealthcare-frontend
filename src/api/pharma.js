@@ -1,9 +1,17 @@
 import axios from "axios";
 
-// Pharma API client. Uses a RELATIVE baseURL so requests go through the Vite dev
-// server proxy (and a single tunnel URL). Separate token/storage from patient auth.
+// Pharma API client. In dev it uses a RELATIVE baseURL so requests go through the
+// Vite dev-server proxy (and a single Cloudflare tunnel URL). In a deployed build
+// (Vercel) a relative path would hit the static host, so use the same absolute
+// backend base as the patient app (VITE_API_URL, else the Render backend).
+const PHARMA_BASE = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/pharma`
+  : import.meta.env.PROD
+    ? "https://sedhealthcare-backend.onrender.com/api/pharma"
+    : "/api/pharma";
+
 const pharmaApi = axios.create({
-  baseURL: "/api/pharma",
+  baseURL: PHARMA_BASE,
   headers: { "Content-Type": "application/json", Accept: "application/json" },
   timeout: 60000,
 });
