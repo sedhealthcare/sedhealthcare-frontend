@@ -43,6 +43,7 @@ import PharmaImport from "./pages/pharma/PharmaImport";
 import PharmaAudit from "./pages/pharma/PharmaAudit";
 import PharmaUsers from "./pages/pharma/PharmaUsers";
 import PharmaMasterData from "./pages/pharma/PharmaMasterData";
+import PharmaAdminConsole from "./pages/pharma/PharmaAdminConsole";
 
 const Routed = () => {
   const loc = useLocation();
@@ -102,6 +103,7 @@ const Routed = () => {
             <Route path="import" element={<PharmaImport />} />
             <Route path="audit" element={<PharmaAudit />} />
             <Route path="master-data" element={<PharmaMasterData />} />
+            <Route path="admin" element={<PharmaAdminConsole />} />
             <Route path="users" element={<PharmaUsers />} />
           </Route>
 

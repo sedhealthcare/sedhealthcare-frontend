@@ -56,6 +56,8 @@ const BADGE = {
   Closed: "bg-emerald-500/20 text-emerald-300", Accepted: "bg-emerald-500/20 text-emerald-300",
   Quarantined: "bg-rose-500/20 text-rose-300", Critical: "bg-rose-500/20 text-rose-300",
   Major: "bg-amber-500/20 text-amber-300", Minor: "bg-slate-500/20 text-slate-300",
+  Active: "bg-emerald-500/20 text-emerald-300", Inactive: "bg-rose-500/20 text-rose-300",
+  Locked: "bg-rose-500/20 text-rose-300",
 };
 export const Badge = ({ value, testid }) => (
   <span data-testid={testid} className={`px-2 py-0.5 rounded-full text-xs font-semibold ${BADGE[value] || "bg-slate-500/20 text-slate-300"}`}>{String(value)}</span>

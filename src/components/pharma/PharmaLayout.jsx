@@ -3,7 +3,7 @@ import { useState } from "react";
 import { usePharmaAuth } from "../../context/PharmaAuthContext";
 import {
   LayoutDashboard, FlaskConical, Boxes, AlertTriangle, ClipboardCheck, Wrench,
-  Package, TestTubes, Stethoscope, FileCheck2, Upload, History, Users, Database, LogOut, Menu, X, ShieldCheck,
+  Package, TestTubes, Stethoscope, FileCheck2, Upload, History, Users, Database, LogOut, Menu, X, ShieldCheck, Settings,
 } from "lucide-react";
 
 const LINKS = [
@@ -20,6 +20,7 @@ const LINKS = [
   { to: "/pharma/import", label: "Data Import", icon: Upload, testid: "nav-import" },
   { to: "/pharma/audit", label: "Audit Trail", icon: History, testid: "nav-audit" },
   { to: "/pharma/master-data", label: "Master Data", icon: Database, testid: "nav-master", roles: ["Admin", "QA"] },
+  { to: "/pharma/admin", label: "Admin Console", icon: Settings, testid: "nav-admin", adminOnly: true },
   { to: "/pharma/users", label: "Users (Admin)", icon: Users, testid: "nav-users", adminOnly: true },
 ];
 
