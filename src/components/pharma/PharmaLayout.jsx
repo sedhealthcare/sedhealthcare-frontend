@@ -3,7 +3,7 @@ import { useState } from "react";
 import { usePharmaAuth } from "../../context/PharmaAuthContext";
 import {
   LayoutDashboard, FlaskConical, Boxes, AlertTriangle, ClipboardCheck, Wrench,
-  Package, TestTubes, Stethoscope, FileCheck2, Upload, History, Users, LogOut, Menu, X, ShieldCheck,
+  Package, TestTubes, Stethoscope, FileCheck2, Upload, History, Users, Database, LogOut, Menu, X, ShieldCheck,
 } from "lucide-react";
 
 const LINKS = [
@@ -19,8 +19,15 @@ const LINKS = [
   { to: "/pharma/regulatory", label: "Regulatory", icon: FileCheck2, testid: "nav-regulatory" },
   { to: "/pharma/import", label: "Data Import", icon: Upload, testid: "nav-import" },
   { to: "/pharma/audit", label: "Audit Trail", icon: History, testid: "nav-audit" },
+  { to: "/pharma/master-data", label: "Master Data", icon: Database, testid: "nav-master", roles: ["Admin", "QA"] },
   { to: "/pharma/users", label: "Users (Admin)", icon: Users, testid: "nav-users", adminOnly: true },
 ];
+
+const canSee = (l, role) => {
+  if (l.adminOnly) return role === "Admin";
+  if (l.roles) return l.roles.includes(role);
+  return true;
+};
 
 function Sidebar({ user, onClose, onLogout }) {
   return (
@@ -36,7 +43,7 @@ function Sidebar({ user, onClose, onLogout }) {
         {onClose && <button onClick={onClose} className="lg:hidden p-1.5 text-slate-400"><X size={18} /></button>}
       </div>
       <nav className="space-y-1 flex-1 overflow-y-auto" data-testid="pharma-nav">
-        {LINKS.filter((l) => !l.adminOnly || user?.role === "Admin").map((l) => (
+        {LINKS.filter((l) => canSee(l, user?.role)).map((l) => (
           <NavLink key={l.to} to={l.to} end={l.end} data-testid={l.testid} onClick={onClose}
             className={({ isActive }) => `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${isActive ? "bg-emerald-600 text-white" : "text-slate-400 hover:text-white hover:bg-white/5"}`}>
             <l.icon size={17} /> {l.label}
