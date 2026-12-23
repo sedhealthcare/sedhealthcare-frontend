@@ -2,6 +2,8 @@
 
 Modern healthcare platform with web and mobile apps. Built with React + Capacitor.
 
+- **Live app:** https://sedhealthcare-frontend.vercel.app
+- **Pharma login:** https://sedhealthcare-frontend.vercel.app/pharma/login
 - **Backend API:** https://sedhealthcare-backend.onrender.com/api
 - **Backend repo:** `sedhealthcare-backend`
 - **User guide:** [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)

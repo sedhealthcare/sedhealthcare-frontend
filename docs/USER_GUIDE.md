@@ -2,8 +2,8 @@
 
 Simple steps for each kind of user: **Patient**, **Admin**, and **Pharma** staff.
 
-- Web app: open the site (local dev: `http://localhost:5173`).
-- Pharma portal: open `/pharma/login`.
+- Web app: https://sedhealthcare-frontend.vercel.app (local dev: `http://localhost:5173`).
+- Pharma portal: https://sedhealthcare-frontend.vercel.app/pharma/login (local dev: `/pharma/login`).
 
 ---
 
@@ -12,7 +12,7 @@ Simple steps for each kind of user: **Patient**, **Admin**, and **Pharma** staff
 ### Log in (OTP)
 1. Open the app. Enter your 10-digit mobile number.
 2. Tap **Send OTP**.
-3. Enter the 6-digit code you receive.
+3. Enter the 6-digit code. **Demo app: ask the owner for the test OTP** (it is a fixed demo code, not sent by SMS).
 4. Tap **Verify & Continue**. You land on your dashboard.
 
 ### Find a doctor
@@ -47,7 +47,7 @@ Simple steps for each kind of user: **Patient**, **Admin**, and **Pharma** staff
 ### Log in
 1. Open the admin login page.
 2. Enter the admin mobile number and tap **Send Verification Code**.
-3. Enter the 6-digit code and continue.
+3. Enter the 6-digit code and continue. **Demo app: ask the owner for the test OTP** (fixed demo code, not sent by SMS).
 
 ### What an Admin can manage
 - **Doctors** — add, edit, and manage doctor profiles.
@@ -61,7 +61,7 @@ Simple steps for each kind of user: **Patient**, **Admin**, and **Pharma** staff
 ## Pharma (GxP portal)
 
 ### Log in
-1. Open `/pharma/login`.
+1. Open https://sedhealthcare-frontend.vercel.app/pharma/login (local dev: `/pharma/login`).
 2. Enter your **username** (e.g. `qa1`) and **password**.
 3. Tap **Sign in**.
 
@@ -100,7 +100,7 @@ Demo accounts for testing. Each has a role that limits what it can do.
 | `analyst2` | Analyst | Same as `analyst1`; second analyst for multi-user flows. |
 | `prod1` | Production | Create batches, line clearance, granulation, filling. |
 | `reg1` | Regulatory | Regulatory documents, clinical gating, serial/XML export. |
-| `admin1` | Admin | User management, master data, Admin Console; broad access. |
+| `admin1` | Admin | Manage pharma users (unlock, deactivate/reactivate, reset password), master data, and the Admin Console. Not a superuser for domain actions: batch release, e-signatures and the other GxP steps still follow their own role rules. |
 | `locktest` | Analyst | Dedicated account for the account-lockout test. |
 
 **Passwords:** Live: ask the owner. Set with `PHARMA_SEED_PASSWORD` when seeding.
